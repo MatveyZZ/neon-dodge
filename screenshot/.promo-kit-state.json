@@ -1,0 +1,209 @@
+{
+  "shotDesc": {
+    "desktop-ru": {
+      "desc": {
+        "01-main-menu.png": "Главное меню / Main menu: неоновое название игры, кнопки ИГРАТЬ/РЕЙТИНГ/КОСМЕТИКА/НАСТРОЙКИ/КАК ИГРАТЬ, лучший счёт, подсказка управления.",
+        "02-gameplay.png": "Игровой процесс / Gameplay: энергетическое ядро, игровое поле, HUD со счётом, временем и частицами, препятствие в игре.",
+        "03-gameplay-hazards.png": "Опасности / Hazards: одновременно на поле несколько видов препятствий (blade, field, laser).",
+        "04-gameplay-energy.png": "Сбор энергии / Energy & combo: сбор энергетических сфер, комбо x3, счёт 133.",
+        "05-game-over.png": "Завершение забега / Game over: экран результатов со счётом, временем, частицами, пройденными препятствиями, макс. комбо, рекордом и кнопками (ЗАНОВО / РЕЙТИНГ / В МЕНЮ, награда за рекламу)."
+      },
+      "audit": {
+        "menu": {
+          "lang": "ru",
+          "title": "НЕОН ДОДЖ",
+          "logo": "НЕОНДОДЖ",
+          "play": "ИГРАТЬ",
+          "leaderboard": "РЕЙТИНГ",
+          "settings": "НАСТРОЙКИ",
+          "howto": "КАК ИГРАТЬ",
+          "hudScore": "0",
+          "hudTime": "0.0s",
+          "gameoverTitle": "ИГРА ОКОНЧЕНА",
+          "goScore": "0",
+          "goTime": "0.0s",
+          "goOrbs": "0",
+          "goDodged": "0",
+          "goCombo": "0",
+          "goBest": "0",
+          "goRetry": "ЕЩЁ РАЗ",
+          "goMenu": "В МЕНЮ"
+        },
+        "gameover": {
+          "lang": "ru",
+          "title": "НЕОН ДОДЖ",
+          "logo": "НЕОНДОДЖ",
+          "play": "ИГРАТЬ",
+          "leaderboard": "РЕЙТИНГ",
+          "settings": "НАСТРОЙКИ",
+          "howto": "КАК ИГРАТЬ",
+          "hudScore": "160",
+          "hudTime": "8.8s",
+          "gameoverTitle": "ИГРА ОКОНЧЕНА",
+          "goScore": "160",
+          "goTime": "8.8s",
+          "goOrbs": "4",
+          "goDodged": "2",
+          "goCombo": "4",
+          "goBest": "160",
+          "goRetry": "ЕЩЁ РАЗ",
+          "goMenu": "В МЕНЮ"
+        }
+      }
+    },
+    "mobile-ru": {
+      "desc": {
+        "01-main-menu.png": "Главное меню / Main menu: вертикальный адаптивный экран, название игры, кнопки ИГРАТЬ/РЕЙТИНГ/КОСМЕТИКА/НАСТРОЙКИ/КАК ИГРАТЬ, подсказка touch-управления.",
+        "02-gameplay.png": "Игровой процесс / Gameplay: энергетическое ядро, игровое поле, HUD со счётом, временем и частицами, препятствие в игре.",
+        "03-gameplay-hazards.png": "Опасности / Hazards: одновременно на поле несколько видов препятствий (blade, barrier, mine).",
+        "04-gameplay-energy.png": "Сбор энергии / Energy & combo: сбор энергетических сфер, комбо x3, счёт 115.",
+        "05-game-over.png": "Завершение забега / Game over: экран результатов со счётом, временем, частицами, пройденными препятствиями, макс. комбо, рекордом и кнопками (ЗАНОВО / РЕЙТИНГ / В МЕНЮ, награда за рекламу)."
+      },
+      "audit": {
+        "menu": {
+          "lang": "ru",
+          "title": "НЕОН ДОДЖ",
+          "logo": "НЕОНДОДЖ",
+          "play": "ИГРАТЬ",
+          "leaderboard": "РЕЙТИНГ",
+          "settings": "НАСТРОЙКИ",
+          "howto": "КАК ИГРАТЬ",
+          "hudScore": "0",
+          "hudTime": "0.0s",
+          "gameoverTitle": "ИГРА ОКОНЧЕНА",
+          "goScore": "0",
+          "goTime": "0.0s",
+          "goOrbs": "0",
+          "goDodged": "0",
+          "goCombo": "0",
+          "goBest": "0",
+          "goRetry": "ЕЩЁ РАЗ",
+          "goMenu": "В МЕНЮ"
+        },
+        "gameover": {
+          "lang": "ru",
+          "title": "НЕОН ДОДЖ",
+          "logo": "НЕОНДОДЖ",
+          "play": "ИГРАТЬ",
+          "leaderboard": "РЕЙТИНГ",
+          "settings": "НАСТРОЙКИ",
+          "howto": "КАК ИГРАТЬ",
+          "hudScore": "117",
+          "hudTime": "7.0s",
+          "gameoverTitle": "ИГРА ОКОНЧЕНА",
+          "goScore": "117",
+          "goTime": "7.0s",
+          "goOrbs": "3",
+          "goDodged": "1",
+          "goCombo": "3",
+          "goBest": "117",
+          "goRetry": "ЕЩЁ РАЗ",
+          "goMenu": "В МЕНЮ"
+        }
+      }
+    },
+    "desktop-en": {
+      "desc": {
+        "01-main-menu.png": "Главное меню / Main menu: неоновое название игры, кнопки PLAY/LEADERBOARD/COSMETICS/SETTINGS/HOW TO PLAY, лучший счёт, подсказка управления.",
+        "02-gameplay.png": "Игровой процесс / Gameplay: энергетическое ядро, игровое поле, HUD со счётом, временем и частицами, препятствие в игре.",
+        "03-gameplay-hazards.png": "Опасности / Hazards: одновременно на поле несколько видов препятствий (blade, mine, barrier).",
+        "04-gameplay-energy.png": "Сбор энергии / Energy & combo: сбор энергетических сфер, комбо x2, счёт 282.",
+        "05-game-over.png": "Завершение забега / Game over: экран результатов со счётом, временем, частицами, пройденными препятствиями, макс. комбо, рекордом и кнопками (RETRY / LEADERBOARD / MENU, reward ad)."
+      },
+      "audit": {
+        "menu": {
+          "lang": "en",
+          "title": "NEON DODGE",
+          "logo": "NEONDODGE",
+          "play": "PLAY",
+          "leaderboard": "LEADERBOARD",
+          "settings": "SETTINGS",
+          "howto": "HOW TO PLAY",
+          "hudScore": "0",
+          "hudTime": "0.0s",
+          "gameoverTitle": "GAME OVER",
+          "goScore": "0",
+          "goTime": "0.0s",
+          "goOrbs": "0",
+          "goDodged": "0",
+          "goCombo": "0",
+          "goBest": "0",
+          "goRetry": "RETRY",
+          "goMenu": "MENU"
+        },
+        "gameover": {
+          "lang": "en",
+          "title": "NEON DODGE",
+          "logo": "NEONDODGE",
+          "play": "PLAY",
+          "leaderboard": "LEADERBOARD",
+          "settings": "SETTINGS",
+          "howto": "HOW TO PLAY",
+          "hudScore": "297",
+          "hudTime": "19.5s",
+          "gameoverTitle": "GAME OVER",
+          "goScore": "297",
+          "goTime": "19.5s",
+          "goOrbs": "5",
+          "goDodged": "9",
+          "goCombo": "3",
+          "goBest": "297",
+          "goRetry": "RETRY",
+          "goMenu": "MENU"
+        }
+      }
+    },
+    "mobile-en": {
+      "desc": {
+        "01-main-menu.png": "Главное меню / Main menu: вертикальный адаптивный экран, название игры, кнопки PLAY/LEADERBOARD/COSMETICS/SETTINGS/HOW TO PLAY, подсказка touch-управления.",
+        "02-gameplay.png": "Игровой процесс / Gameplay: энергетическое ядро, игровое поле, HUD со счётом, временем и частицами, препятствие в игре.",
+        "03-gameplay-hazards.png": "Опасности / Hazards: одновременно на поле несколько видов препятствий (barrier, mine, laser).",
+        "04-gameplay-energy.png": "Сбор энергии / Energy & combo: сбор энергетических сфер, комбо x2, счёт 114.",
+        "05-game-over.png": "Завершение забега / Game over: экран результатов со счётом, временем, частицами, пройденными препятствиями, макс. комбо, рекордом и кнопками (RETRY / LEADERBOARD / MENU, reward ad)."
+      },
+      "audit": {
+        "menu": {
+          "lang": "en",
+          "title": "NEON DODGE",
+          "logo": "NEONDODGE",
+          "play": "PLAY",
+          "leaderboard": "LEADERBOARD",
+          "settings": "SETTINGS",
+          "howto": "HOW TO PLAY",
+          "hudScore": "0",
+          "hudTime": "0.0s",
+          "gameoverTitle": "GAME OVER",
+          "goScore": "0",
+          "goTime": "0.0s",
+          "goOrbs": "0",
+          "goDodged": "0",
+          "goCombo": "0",
+          "goBest": "0",
+          "goRetry": "RETRY",
+          "goMenu": "MENU"
+        },
+        "gameover": {
+          "lang": "en",
+          "title": "NEON DODGE",
+          "logo": "NEONDODGE",
+          "play": "PLAY",
+          "leaderboard": "LEADERBOARD",
+          "settings": "SETTINGS",
+          "howto": "HOW TO PLAY",
+          "hudScore": "118",
+          "hudTime": "7.2s",
+          "gameoverTitle": "GAME OVER",
+          "goScore": "118",
+          "goTime": "7.2s",
+          "goOrbs": "3",
+          "goDodged": "2",
+          "goCombo": "2",
+          "goBest": "118",
+          "goRetry": "RETRY",
+          "goMenu": "MENU"
+        }
+      }
+    }
+  },
+  "at": "2026-12-25T17:36:55.447Z"
+}
