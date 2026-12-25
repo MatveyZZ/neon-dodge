@@ -1,0 +1,285 @@
+{
+  "at": "2026-12-24T20:00:48.461Z",
+  "total": 46,
+  "passed": 46,
+  "failed": 0,
+  "files": [
+    "index.html",
+    "manifest.json",
+    "icon.svg",
+    "css/main.css",
+    "css/screens.css",
+    "js/audio/music.js",
+    "js/core/difficulty.js",
+    "js/core/game.js",
+    "js/core/loop.js",
+    "js/core/renderer.js",
+    "js/core/state.js",
+    "js/data/config.js",
+    "js/data/localization.js",
+    "js/data/save-schema.js",
+    "js/data/storage.js",
+    "js/entities/collectibles.js",
+    "js/entities/obstacles.js",
+    "js/entities/particles.js",
+    "js/entities/player.js",
+    "js/main.js",
+    "js/platform/yandex-ads.js",
+    "js/platform/yandex-banner.js",
+    "js/platform/yandex-events.js",
+    "js/platform/yandex-leaderboard.js",
+    "js/platform/yandex-localization.js",
+    "js/platform/yandex-player.js",
+    "js/platform/yandex-sdk.js",
+    "js/systems/audio.js",
+    "js/systems/collision.js",
+    "js/systems/effects.js",
+    "js/systems/input.js",
+    "js/systems/scoring.js",
+    "js/systems/spawning.js",
+    "js/ui/confirm.js",
+    "js/ui/cosmetics.js",
+    "js/ui/dom.js",
+    "js/ui/gameover.js",
+    "js/ui/hud.js",
+    "js/ui/leaderboard.js",
+    "js/ui/menu.js",
+    "js/ui/screens.js",
+    "js/ui/settings.js",
+    "js/ui/toast.js",
+    "js/ui/tutorial.js"
+  ],
+  "totalSize": 286177,
+  "results": [
+    {
+      "name": "file present: index.html",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "file present: manifest.json",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "file present: icon.svg",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "file present: css/main.css",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "file present: js/main.js",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "index.html is in the archive root",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "file names are ASCII, without spaces or Cyrillic",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "production size is under 100 MB",
+      "ok": true,
+      "details": "279.5 KB in 44 files"
+    },
+    {
+      "name": "no bitmap images, audio or font files in the build",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "index.html declares UTF-8 charset",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "index.html declares a mobile viewport",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "SDK is connected via the relative path /sdk.js",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "game entry is a module script js/main.js",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "index.html has no external links",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "manifest.json is valid JSON",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "manifest.json has name, icons and display",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "all 39 JS modules parse",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no external URLs / network requests in game code",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no alert/confirm/prompt/eval/document.write in game code",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no console.log/debug in game code",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "LoadingAPI.ready() is called",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "GameplayAPI.start/stop are used",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "features are requested with a capability check",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "rewarded video grants a reward only in onRewarded",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "rewarded video is optional and cancellable (onClose path)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard uses ysdk.leaderboards (not deprecated getLeaderboards)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard name is neondodgescore (config.js) and is used via LEADERBOARD_NAME",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "old leaderboard id neon_dodge_score is gone from the build",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "player is fetched with getPlayer({ scopes: false })",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "cloud saves use player.setData/getData",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "language comes from ysdk.environment.i18n.lang",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "game_api_pause / game_api_resume events are handled",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "QA bridge is gated behind ?qa=1",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "ads are only requested in logical pauses (main.js adBefore/adAfter hooks)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sticky banner is managed by a single centralized module",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "hideBannerAdv is not called anywhere in the game code",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no scattered banner calls outside the banner manager",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner manager is initialized in main.js",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "procedural music module exists (no audio files)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "audio uses one AudioContext with separate music/SFX buses",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "music is only started after a user gesture (unlock)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "audio is suspended on platform pause and resumed on resume",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "renderer measures the real canvas box (no unconditional innerWidth)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no 100vw/100dvh stretching of the game canvas",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "game title is localized (app.title in both dictionaries)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no test, QA or promo files in the production set",
+      "ok": true,
+      "details": ""
+    }
+  ]
+}

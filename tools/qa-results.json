@@ -1,0 +1,723 @@
+{
+  "at": "2026-12-24T19:45:00.088Z",
+  "total": 143,
+  "passed": 143,
+  "failed": 0,
+  "results": [
+    {
+      "name": "boot: loading screen hidden",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "boot: menu visible",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: YaGames.init called once",
+      "ok": true,
+      "details": "init=1"
+    },
+    {
+      "name": "sdk: LoadingAPI.ready called once after menu is ready",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: GameplayAPI.start NOT called on menu",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: banner shown on menu",
+      "ok": true,
+      "details": "init|getPlayer|loading.ready|adv.bannerStatus|adv.showBanner"
+    },
+    {
+      "name": "banner: sticky banner visible on menu",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":1,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "i18n: default SDK language is ru",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "i18n: Russian title НЕОН ДОДЖ (logo + document.title)",
+      "ok": true,
+      "details": "{\"neon\":\"НЕОН\",\"dodge\":\"ДОДЖ\",\"count\":1,\"title\":\"НЕОН ДОДЖ\",\"lang\":\"ru\"}"
+    },
+    {
+      "name": "i18n: single logo element, no dual-language flicker",
+      "ok": true,
+      "details": "{\"neon\":\"НЕОН\",\"dodge\":\"ДОДЖ\",\"count\":1,\"title\":\"НЕОН ДОДЖ\",\"lang\":\"ru\"}"
+    },
+    {
+      "name": "settings: screen visible",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "settings: sound toggle updates save + aria",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "i18n: language switch to en updates UI + save",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "settings: title translated",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "i18n: English title NEON DODGE after language switch",
+      "ok": true,
+      "details": "{\"neon\":\"NEON\",\"dodge\":\"DODGE\",\"count\":1,\"title\":\"NEON DODGE\",\"lang\":\"en\"}"
+    },
+    {
+      "name": "audio: one AudioContext created after the first gesture",
+      "ok": true,
+      "details": "{\"volume\":0.7,\"sfxVolume\":0.7,\"musicVolume\":0.55,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":true,\"musicStarts\":1,\"musicStep\":2}"
+    },
+    {
+      "name": "audio: music plays continuously in the menu",
+      "ok": true,
+      "details": "{\"volume\":0.7,\"sfxVolume\":0.7,\"musicVolume\":0.55,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":true,\"musicStarts\":1,\"musicStep\":2}"
+    },
+    {
+      "name": "music: toggle off stops the scheduler",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "music: music volume is independent from SFX volume",
+      "ok": true,
+      "details": "{\"audVol\":{\"volume\":0.85,\"sfxVolume\":0.85,\"musicVolume\":0.3,\"muted\":false,\"musicOn\":false,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":false,\"musicStarts\":1,\"musicStep\":3},\"stVol\":{\"sound\":true,\"music\":false,\"volume\":0.85,\"musicVolume\":0.3,\"quality\":\"auto\",\"lang\":\"en\"}}"
+    },
+    {
+      "name": "music: toggle on restarts playback without extra contexts",
+      "ok": true,
+      "details": "{\"volume\":0.85,\"sfxVolume\":0.85,\"musicVolume\":0.3,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":true,\"musicStarts\":2,\"musicStep\":3}"
+    },
+    {
+      "name": "nav: back from settings returns to menu",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "howto: screen opens",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "privacy: screen opens",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "cosmetics: 6 skins rendered",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "cosmetics: inline SVG previews (no images)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "ads: rewarded video grants token only via onRewarded",
+      "ok": true,
+      "details": "Reward received: +1 cosmetic token"
+    },
+    {
+      "name": "ads: no reward without onRewarded",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "confirm: dialog opens for purchase",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "cosmetics: skin bought, selected, tokens spent",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "tutorial: starts automatically for a new player",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: GameplayAPI.start called on tutorial start",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner: sticky banner is NOT hidden when gameplay starts",
+      "ok": true,
+      "details": "hide=0"
+    },
+    {
+      "name": "banner: sticky banner still visible during gameplay",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":12,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "hud: visible during tutorial",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "tutorial: 2 orbs collected with mouse steering",
+      "ok": true,
+      "details": "step=2, orbs=0"
+    },
+    {
+      "name": "tutorial: laser spawned for step 2",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "tutorial: laser dodged via gap, step 3 reached",
+      "ok": true,
+      "details": "step=3"
+    },
+    {
+      "name": "tutorial: next button visible on final step",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "tutorial: completing it starts the run and saves the flag",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "tutorial: overlay hidden in run",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: no duplicate GameplayAPI.start between tutorial and run",
+      "ok": true,
+      "details": "starts=1"
+    },
+    {
+      "name": "gameplay: run active with score and time growing",
+      "ok": true,
+      "details": "mode=run score=29 time=2.90"
+    },
+    {
+      "name": "hud: time text updates",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "hud: score text matches state",
+      "ok": true,
+      "details": "{\"hud\":29,\"score\":29}"
+    },
+    {
+      "name": "pause: Escape pauses the run, overlay shown",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: GameplayAPI.stop called on pause",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "pause: Escape resumes, overlay hidden",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: GameplayAPI.start called on resume",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "pause: settings screen opens over paused game",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "pause: back from settings returns to pause overlay",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: game_api_pause pauses the run (auto, no overlay)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "audio: game_api_pause suspends audio and music",
+      "ok": true,
+      "details": "{\"volume\":0.85,\"sfxVolume\":0.85,\"musicVolume\":0.3,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":true,\"hasContext\":true,\"ctxState\":\"suspended\",\"contextCount\":1,\"musicRunning\":false,\"musicStarts\":5,\"musicStep\":3}"
+    },
+    {
+      "name": "sdk: game_api_resume resumes the run",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "audio: game_api_resume restores music",
+      "ok": true,
+      "details": "{\"volume\":0.85,\"sfxVolume\":0.85,\"musicVolume\":0.3,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":true,\"musicStarts\":6,\"musicStep\":3}"
+    },
+    {
+      "name": "pause: P key pauses the run",
+      "ok": true,
+      "details": "{\"mode\":\"paused\",\"pauseSource\":\"user\",\"screen\":\"game\",\"lang\":\"en\",\"tutorial\":{\"step\":3,\"orbs\":2},\"tutorialOrbs\":[{\"x\":12"
+    },
+    {
+      "name": "pause: platform resume does not unpause a user pause",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "pause: user resume works after platform pause events",
+      "ok": true,
+      "details": "{\"mode\":\"run\",\"pauseSource\":null,\"screen\":\"game\",\"lang\":\"en\",\"tutorial\":{\"step\":3,\"orbs\":2},\"tutorialOrbs\":[{\"x\":1296.80"
+    },
+    {
+      "name": "pause: menu returns to idle and the banner stays visible",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "gameover: overlay + record badge on first run",
+      "ok": true,
+      "details": "runs=1 tokens=1"
+    },
+    {
+      "name": "gameover: score and stats shown",
+      "ok": true,
+      "details": "score=14"
+    },
+    {
+      "name": "gameover: guest note explains sign-in (no submission)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sdk: GameplayAPI.stop called at game over",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "ads: rewarded video from game over adds a token",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "ads: interstitial NOT shown after the first run",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "ads: interstitial shown after 2 completed runs",
+      "ok": true,
+      "details": "interstitials=1"
+    },
+    {
+      "name": "ads: interstitial resets run counter and cooldown timestamp",
+      "ok": true,
+      "details": "{\"runsSinceInterstitial\":0,\"lastInterstitialAt\":1798141466996}"
+    },
+    {
+      "name": "ads: run starts after the ad closes",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner: sticky banner is restored after the interstitial",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":21,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "audio: music is restored after the interstitial",
+      "ok": true,
+      "details": "{\"volume\":0.85,\"sfxVolume\":0.85,\"musicVolume\":0.3,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":true,\"musicStarts\":10,\"musicStep\":7}"
+    },
+    {
+      "name": "ads: cooldown prevents a second interstitial",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "menu: best score and runs updated after runs",
+      "ok": true,
+      "details": "runs=3"
+    },
+    {
+      "name": "leaderboard: world TOP entries rendered (guest)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard: no avatar images (text only rows)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "auth: explicit sign-in via Yandex dialog",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "cloud: merge keeps higher cloud best, tokens and unlocked skins",
+      "ok": true,
+      "details": "{\"best\":4321,\"tokens\":5,\"sel\":\"violet\"}"
+    },
+    {
+      "name": "leaderboard: best score submitted after sign-in",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard: no wrong leaderboard name was used",
+      "ok": true,
+      "details": "init|getPlayer|loading.ready|adv.bannerStatus|adv.showBanner|adv.bannerStatus|adv.bannerStatus|adv.bannerStatus|adv.bannerStatus|adv.bannerStatus|adv.bannerStat"
+    },
+    {
+      "name": "leaderboard: player row highlighted with rank",
+      "ok": true,
+      "details": "#4"
+    },
+    {
+      "name": "leaderboard: guest box hidden after sign-in",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard: status shows signed-in player",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard: local tab shows local stats and history",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard: local tab is labelled as local",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "menu: cloud best/tokens displayed",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard: authorized player score sent on game over",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "gameover: world rank displayed",
+      "ok": true,
+      "details": "#4"
+    },
+    {
+      "name": "persistence: best, tokens and language survive reload",
+      "ok": true,
+      "details": "best=4321 lang=en"
+    },
+    {
+      "name": "boot: tutorial not shown again after completion",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "audio: window blur suspends music",
+      "ok": true,
+      "details": "{\"volume\":0.5,\"sfxVolume\":0.5,\"musicVolume\":0.55,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":true,\"hasContext\":true,\"ctxState\":\"suspended\",\"contextCount\":1,\"musicRunning\":false,\"musicStarts\":1,\"musicStep\":5}"
+    },
+    {
+      "name": "audio: window focus restores music",
+      "ok": true,
+      "details": "{\"volume\":0.5,\"sfxVolume\":0.5,\"musicVolume\":0.55,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":true,\"musicStarts\":2,\"musicStep\":3}"
+    },
+    {
+      "name": "audio: hidden tab suspends music",
+      "ok": true,
+      "details": "{\"volume\":0.5,\"sfxVolume\":0.5,\"musicVolume\":0.55,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":true,\"hasContext\":true,\"ctxState\":\"suspended\",\"contextCount\":1,\"musicRunning\":false,\"musicStarts\":2,\"musicStep\":3}"
+    },
+    {
+      "name": "audio: visible tab restores music",
+      "ok": true,
+      "details": "{\"volume\":0.5,\"sfxVolume\":0.5,\"musicVolume\":0.55,\"muted\":false,\"musicOn\":true,\"intensity\":0,\"suspended\":false,\"hasContext\":true,\"ctxState\":\"running\",\"contextCount\":1,\"musicRunning\":true,\"musicStarts\":3,\"musicStep\":3}"
+    },
+    {
+      "name": "desktop mock: no uncaught errors or console errors",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "i18n: SDK environment language (en) is detected",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "cloud: authorized player cloud save merged on boot",
+      "ok": true,
+      "details": "{\"best\":2500,\"tokens\":2,\"sel\":\"solar\"}"
+    },
+    {
+      "name": "menu: shows merged cloud values",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "leaderboard: submit works for player authorized at boot",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "gameover: rank returned from leaderboard",
+      "ok": true,
+      "details": "#5"
+    },
+    {
+      "name": "sdk lang/cloud scenario: no uncaught errors",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "offline: game boots to menu without SDK (no infinite loading)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "offline: banner manager stays silent without SDK",
+      "ok": true,
+      "details": "{\"mode\":\"offline\",\"stickyShowing\":false,\"reason\":null,\"showCalls\":0,\"statusCalls\":0,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "offline: default language falls back to ru",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "offline: game over shows local-only note",
+      "ok": true,
+      "details": "Мировой рейтинг сейчас недоступен. Результат сохранён локально."
+    },
+    {
+      "name": "offline: rewarded ad failure is reported with a toast, no crash",
+      "ok": true,
+      "details": "Реклама временно недоступна"
+    },
+    {
+      "name": "offline: leaderboard explains it is unavailable + retry button",
+      "ok": true,
+      "details": "Нет соединения с рейтингом ПОВТОРИТЬ"
+    },
+    {
+      "name": "offline: local history tab still works",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "offline: no uncaught errors",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow",
+      "ok": true,
+      "details": "scrollWidth=390 innerWidth=390"
+    },
+    {
+      "name": "mobile: menu panel fits viewport",
+      "ok": true,
+      "details": "{\"sw\":390,\"iw\":390,\"sh\":844,\"ih\":844,\"panelTop\":132.15625,\"panelBottom\":711.828125,\"panelLeft\":14,\"panelRight\":376,\"playW\":328,\"playH\":66}"
+    },
+    {
+      "name": "mobile: play button is a comfortable touch target",
+      "ok": true,
+      "details": "h=66"
+    },
+    {
+      "name": "mobile: tutorial overlay visible",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "mobile: touch-specific tutorial text (when pointer is coarse)",
+      "ok": true,
+      "details": "coarse=true text=\"Drag your finger on the arena to move th\""
+    },
+    {
+      "name": "mobile: touch joystick collects both tutorial orbs",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "mobile: touch joystick dodges the tutorial laser",
+      "ok": true,
+      "details": "joyDir={\"x\":-0.18232381771747858,\"y\":0.9832385394668598}"
+    },
+    {
+      "name": "mobile: gameplay runs with touch input and score grows",
+      "ok": true,
+      "details": "mode=run score=26"
+    },
+    {
+      "name": "mobile: sticky banner stays visible during gameplay",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "mobile: pause overlay fits and is visible",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "mobile: resumed after tap",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "mobile: game over panel reachable (fits or scrolls)",
+      "ok": true,
+      "details": "{\"top\":93.328125,\"bottom\":750.65625,\"left\":14,\"right\":376,\"ih\":844,\"iw\":390}"
+    },
+    {
+      "name": "mobile: no uncaught errors",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner: visible in \"main menu\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":1,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"settings\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":2,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"world leaderboard\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":4,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"local history\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":4,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"run start\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":6,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"active gameplay\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":6,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"pause\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":6,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"game over\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":6,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: visible in \"new run after restart\"",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":1,\"statusCalls\":7,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner: no repeated showBannerAdv calls during gameplay",
+      "ok": true,
+      "details": "before=1 after=1"
+    },
+    {
+      "name": "banner: hideBannerAdv is never called in any state",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "canvas: matches the real container size",
+      "ok": true,
+      "details": "{\"w\":1280,\"h\":720,\"left\":0,\"right\":1280,\"top\":0,\"bottom\":720,\"bw\":1280,\"bh\":720,\"iw\":1280,\"ih\":720,\"dpr\":1}"
+    },
+    {
+      "name": "canvas: backing store matches the CSS box (no stretching)",
+      "ok": true,
+      "details": "{\"w\":1280,\"h\":720,\"left\":0,\"right\":1280,\"top\":0,\"bottom\":720,\"bw\":1280,\"bh\":720,\"iw\":1280,\"ih\":720,\"dpr\":1}"
+    },
+    {
+      "name": "canvas: shrinks with the container instead of stretching to 100vw",
+      "ok": true,
+      "details": "{\"box1\":{\"w\":1280,\"h\":720,\"left\":0,\"right\":1280,\"top\":0,\"bottom\":720,\"bw\":1280,\"bh\":720,\"iw\":1280,\"ih\":720,\"dpr\":1},\"box2\":{\"w\":768,\"h\":720,\"left\":0,\"right\":768,\"top\":0,\"bottom\":720,\"bw\":1280,\"bh\":720,\"iw\":1280,\"ih\":720,\"dpr\":1}}"
+    },
+    {
+      "name": "canvas: restored after the container resize",
+      "ok": true,
+      "details": "{\"w\":1280,\"h\":720,\"left\":0,\"right\":1280,\"top\":0,\"bottom\":720,\"bw\":1280,\"bh\":720,\"iw\":1280,\"ih\":720,\"dpr\":1}"
+    },
+    {
+      "name": "sticky banner scenario: no uncaught errors",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner(platform mode): detected as already showing",
+      "ok": true,
+      "details": "{\"mode\":\"shown\",\"stickyShowing\":true,\"reason\":null,\"showCalls\":0,\"statusCalls\":1,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner(platform mode): showBannerAdv not called",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner(platform mode): stays visible during gameplay",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner(platform mode): never hidden",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner(not connected): reported as not connected",
+      "ok": true,
+      "details": "{\"mode\":\"not_connected\",\"stickyShowing\":false,\"reason\":\"NOT_CONNECTED\",\"showCalls\":1,\"statusCalls\":1,\"hideCalls\":0,\"initialized\":true}"
+    },
+    {
+      "name": "banner(not connected): no retry storm",
+      "ok": true,
+      "details": "shows=1"
+    },
+    {
+      "name": "banner(not connected): gameplay works without a banner",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "banner modes: no uncaught errors",
+      "ok": true,
+      "details": ""
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "at": "2026-12-24T20:00:48.577Z",
+  "zip": "E:\\neon-dodge\\dist\\neon-dodge-1.0.0.zip",
+  "bytes": 87474,
+  "sha256": "bd1d88d83e51ff17fda4c17bf0442bc3ea275cf6a5d9c2e259bed2eb27d5bac2",
+  "entries": [
+    {
+      "name": "index.html",
+      "size": 21853,
+      "method": 8
+    },
+    {
+      "name": "css/main.css",
+      "size": 11561,
+      "method": 8
+    },
+    {
+      "name": "css/screens.css",
+      "size": 19009,
+      "method": 8
+    },
+    {
+      "name": "icon.svg",
+      "size": 1771,
+      "method": 8
+    },
+    {
+      "name": "js/audio/music.js",
+      "size": 7395,
+      "method": 8
+    },
+    {
+      "name": "js/core/difficulty.js",
+      "size": 2422,
+      "method": 8
+    },
+    {
+      "name": "js/core/game.js",
+      "size": 14448,
+      "method": 8
+    },
+    {
+      "name": "js/core/loop.js",
+      "size": 1271,
+      "method": 8
+    },
+    {
+      "name": "js/core/renderer.js",
+      "size": 12167,
+      "method": 8
+    },
+    {
+      "name": "js/core/state.js",
+      "size": 1436,
+      "method": 8
+    },
+    {
+      "name": "js/data/config.js",
+      "size": 4756,
+      "method": 8
+    },
+    {
+      "name": "js/data/localization.js",
+      "size": 27383,
+      "method": 8
+    },
+    {
+      "name": "js/data/save-schema.js",
+      "size": 8045,
+      "method": 8
+    },
+    {
+      "name": "js/data/storage.js",
+      "size": 2760,
+      "method": 8
+    },
+    {
+      "name": "js/entities/collectibles.js",
+      "size": 3666,
+      "method": 8
+    },
+    {
+      "name": "js/entities/obstacles.js",
+      "size": 24996,
+      "method": 8
+    },
+    {
+      "name": "js/entities/particles.js",
+      "size": 3665,
+      "method": 8
+    },
+    {
+      "name": "js/entities/player.js",
+      "size": 2865,
+      "method": 8
+    },
+    {
+      "name": "js/main.js",
+      "size": 26210,
+      "method": 8
+    },
+    {
+      "name": "js/platform/yandex-ads.js",
+      "size": 4685,
+      "method": 8
+    },
+    {
+      "name": "js/platform/yandex-banner.js",
+      "size": 5275,
+      "method": 8
+    },
+    {
+      "name": "js/platform/yandex-events.js",
+      "size": 2070,
+      "method": 8
+    },
+    {
+      "name": "js/platform/yandex-leaderboard.js",
+      "size": 5095,
+      "method": 8
+    },
+    {
+      "name": "js/platform/yandex-localization.js",
+      "size": 881,
+      "method": 8
+    },
+    {
+      "name": "js/platform/yandex-player.js",
+      "size": 3225,
+      "method": 8
+    },
+    {
+      "name": "js/platform/yandex-sdk.js",
+      "size": 3550,
+      "method": 8
+    },
+    {
+      "name": "js/systems/audio.js",
+      "size": 9486,
+      "method": 8
+    },
+    {
+      "name": "js/systems/collision.js",
+      "size": 2139,
+      "method": 8
+    },
+    {
+      "name": "js/systems/effects.js",
+      "size": 3531,
+      "method": 8
+    },
+    {
+      "name": "js/systems/input.js",
+      "size": 5450,
+      "method": 8
+    },
+    {
+      "name": "js/systems/scoring.js",
+      "size": 1659,
+      "method": 8
+    },
+    {
+      "name": "js/systems/spawning.js",
+      "size": 12292,
+      "method": 8
+    },
+    {
+      "name": "js/ui/confirm.js",
+      "size": 1045,
+      "method": 8
+    },
+    {
+      "name": "js/ui/cosmetics.js",
+      "size": 4693,
+      "method": 8
+    },
+    {
+      "name": "js/ui/dom.js",
+      "size": 814,
+      "method": 8
+    },
+    {
+      "name": "js/ui/gameover.js",
+      "size": 3648,
+      "method": 8
+    },
+    {
+      "name": "js/ui/hud.js",
+      "size": 3014,
+      "method": 8
+    },
+    {
+      "name": "js/ui/leaderboard.js",
+      "size": 8474,
+      "method": 8
+    },
+    {
+      "name": "js/ui/menu.js",
+      "size": 863,
+      "method": 8
+    },
+    {
+      "name": "js/ui/screens.js",
+      "size": 1198,
+      "method": 8
+    },
+    {
+      "name": "js/ui/settings.js",
+      "size": 2554,
+      "method": 8
+    },
+    {
+      "name": "js/ui/toast.js",
+      "size": 688,
+      "method": 8
+    },
+    {
+      "name": "js/ui/tutorial.js",
+      "size": 1708,
+      "method": 8
+    },
+    {
+      "name": "manifest.json",
+      "size": 461,
+      "method": 8
+    }
+  ],
+  "indexHtmlCount": 1,
+  "checks": [
+    {
+      "name": "End Of Central Directory record found",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "ZIP is not a multi-disk archive",
+      "ok": true,
+      "details": "disk=0 cdDisk=0"
+    },
+    {
+      "name": "EOCD entry count matches CD entry count",
+      "ok": true,
+      "details": "44 / 44"
+    },
+    {
+      "name": "ZIP64 is not used (loader-friendly)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "No ZIP archive comment",
+      "ok": true,
+      "details": "commentLen=0"
+    },
+    {
+      "name": "Central directory ends exactly at EOCD",
+      "ok": true,
+      "details": "parsed=87452 expected=87452"
+    },
+    {
+      "name": "All entries have a DOS date (no zero timestamps)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "No directory entries in the archive",
+      "ok": true,
+      "details": "0 dir entries"
+    },
+    {
+      "name": "No absolute paths or \"..\" segments",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "No backslashes in entry names",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "All entry names are ASCII without spaces",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "No duplicate entry names (exact)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "No duplicate entry names (case-insensitive)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "No entries under nested folders that wrap the game",
+      "ok": true,
+      "details": "no wrapped index.html"
+    },
+    {
+      "name": "EXACTLY ONE index.html entry (case-insensitive, any depth)",
+      "ok": true,
+      "details": "found 1: index.html"
+    },
+    {
+      "name": "index.html is at the archive root",
+      "ok": true,
+      "details": "index.html"
+    },
+    {
+      "name": "No file named Index.html / INDEX.HTML etc.",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "No other HTML files besides index.html",
+      "ok": true,
+      "details": "index.html"
+    },
+    {
+      "name": "All local headers valid, CRC and sizes match",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "required file present: index.html",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "required file present: manifest.json",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "required file present: icon.svg",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "required file present: css/main.css",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "required file present: css/screens.css",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "required file present: js/main.js",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "Game scripts and styles are present",
+      "ok": true,
+      "details": "js=39 css=2"
+    },
+    {
+      "name": "index.html references /sdk.js with a relative path",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "All local resources referenced by index.html exist in the archive",
+      "ok": true,
+      "details": "5 refs"
+    },
+    {
+      "name": "No tools/, promo/, dist/, tests or docs in the archive",
+      "ok": true,
+      "details": ""
+    }
+  ]
+}

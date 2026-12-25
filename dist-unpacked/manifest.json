@@ -1,0 +1,19 @@
+{
+  "name": "NEON DODGE",
+  "short_name": "NEON DODGE",
+  "description": "Endless neon survival arcade: dodge hazards, collect energy orbs, beat the world leaderboard.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#080B14",
+  "theme_color": "#080B14",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "neon-dodge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NEON DODGE — endless neon survival arcade for Yandex Games",
+  "scripts": {
+    "test": "node tools/smoke_test.js",
+    "qa": "node tools/browser_qa.js",
+    "compliance": "node tools/compliance_check.js",
+    "build": "node tools/build_release.js",
+    "audit": "node tools/audit_zip.js",
+    "promo": "node tools/promo_assets.js"
+  }
+}

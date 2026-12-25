@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080B14">
+  <meta name="description" content="NEON DODGE — endless neon survival arcade. Dodge hazards, collect energy orbs, beat the world leaderboard.">
+  <title>NEON DODGE</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <!-- Yandex Games SDK: relative path is required for hosting on Yandex servers -->
+  <script src="/sdk.js"></script>
+</head>
+<body>
+<div id="app" class="app">
+  <canvas id="game-canvas" class="game-canvas" aria-label="NEON DODGE play field" data-i18n-aria="a11y.canvas"></canvas>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hud hidden" aria-hidden="true">
+    <div class="hud-top">
+      <div class="hud-block hud-left">
+        <span class="hud-label" data-i18n="hud.score">SCORE</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-block hud-center">
+        <div id="hud-stage" class="hud-stage">START</div>
+        <div class="hud-time"><span class="hud-label" data-i18n="hud.time">TIME</span> <span id="hud-time">0.0s</span></div>
+      </div>
+      <div class="hud-block hud-right">
+        <div class="hud-best"><span class="hud-label" data-i18n="hud.best">BEST</span> <span id="hud-best">0</span></div>
+        <button id="btn-hud-sound" class="icon-btn" type="button" data-i18n-aria="hud.sound" aria-label="Sound">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ico-sound-on" d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-8v2.1a6.5 6.5 0 0 1 0 11.8V20a8.5 8.5 0 0 0 0-16z" fill="currentColor"/><path class="ico-sound-off" d="M4 9v6h4l5 4V5L8 9H4zm15.6 1.4L18.2 12l1.4 1.4-1.4 1.4-1.4-1.4-1.4 1.4-1.4-1.4 1.4-1.4-1.4-1.4 1.4-1.4 1.4 1.4 1.4-1.4z" fill="currentColor"/></svg>
+        </button>
+        <button id="btn-hud-pause" class="icon-btn" type="button" data-i18n-aria="hud.pause" aria-label="Pause">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hud-sub">
+      <span id="hud-combo" class="hud-combo hidden">COMBO x2</span>
+      <span class="hud-orbs"><span class="hud-label" data-i18n="hud.orbs">ORBS</span> <span id="hud-orbs">0</span></span>
+    </div>
+  </div>
+
+  <div id="stage-banner" class="stage-banner hidden" aria-live="polite"></div>
+
+  <!-- ================= LOADING ================= -->
+  <section id="screen-loading" class="screen screen-loading">
+    <div class="loading-box">
+      <div class="logo logo-lg"><span class="logo-neon" data-i18n="app.logoNeon">NEON</span><span class="logo-dodge" data-i18n="app.logoDodge">DODGE</span></div>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+      <div class="loading-text" data-i18n="loading.text">LOADING</div>
+    </div>
+  </section>
+  <script>
+    // Pre-paint language hint: applies the saved / browser language before the game module loads,
+    // so the title never flashes the other variant. The i18n module re-applies the same language
+    // at boot and then applies the Yandex Games SDK language once the SDK is initialized.
+    (function () {
+      try {
+        var lang = '';
+        var raw = localStorage.getItem('neon_dodge_save_v1');
+        if (raw) {
+          var saved = JSON.parse(raw);
+          var manual = saved && saved.settings && saved.settings.lang;
+          if (manual === 'ru' || manual === 'en') lang = manual;
+        }
+        if (!lang) {
+          var nav = String(navigator.language || navigator.userLanguage || '').toLowerCase();
+          lang = nav.indexOf('ru') === 0 ? 'ru' : 'en';
+        }
+        if (lang === 'ru') {
+          document.documentElement.lang = 'ru';
+          document.title = 'НЕОН ДОДЖ';
+          var a = document.querySelectorAll('#screen-loading .logo-neon');
+          var b = document.querySelectorAll('#screen-loading .logo-dodge');
+          for (var i = 0; i < a.length; i++) a[i].textContent = 'НЕОН';
+          for (var j = 0; j < b.length; j++) b[j].textContent = 'ДОДЖ';
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+
+  <!-- ================= MAIN MENU ================= -->
+  <section id="screen-menu" class="screen screen-menu hidden">
+    <div class="menu-panel glass">
+      <header class="menu-header">
+        <div class="logo logo-xl"><span class="logo-neon" data-i18n="app.logoNeon">NEON</span><span class="logo-dodge" data-i18n="app.logoDodge">DODGE</span></div>
+        <div class="tagline" data-i18n="app.subtitle">ENDLESS NEON SURVIVAL</div>
+      </header>
+      <div class="menu-stats">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="menu.best">BEST SCORE</span>
+          <span id="menu-best" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="menu.tokens">TOKENS</span>
+          <span id="menu-tokens" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="menu.runs">RUNS</span>
+          <span id="menu-runs" class="stat-value">0</span>
+        </div>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-play" class="btn btn-primary btn-play" type="button">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+          <span data-i18n="menu.play">PLAY</span>
+        </button>
+        <div class="menu-grid">
+          <button id="btn-leaderboard" class="btn" type="button"><span data-i18n="menu.leaderboard">LEADERBOARD</span></button>
+          <button id="btn-cosmetics" class="btn" type="button"><span data-i18n="menu.cosmetics">COSMETICS</span></button>
+          <button id="btn-settings" class="btn" type="button"><span data-i18n="menu.settings">SETTINGS</span></button>
+          <button id="btn-howto" class="btn" type="button"><span data-i18n="menu.howto">HOW TO PLAY</span></button>
+        </div>
+        <button id="btn-privacy" class="btn btn-ghost btn-small" type="button"><span data-i18n="menu.privacy">PRIVACY</span></button>
+      </div>
+      <div class="menu-footer">
+        <span id="menu-hint" class="menu-hint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEADERBOARD ================= -->
+  <section id="screen-leaderboard" class="screen screen-panel hidden">
+    <div class="panel glass wide-panel">
+      <div class="panel-head">
+        <button class="btn btn-icon btn-back" type="button" data-back aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15.5 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 class="panel-title" data-i18n="leaderboard.title">NEON DODGE — WORLD LEADERBOARD</h2>
+        <button id="btn-lb-refresh" class="btn btn-small" type="button"><span data-i18n="leaderboard.refresh">REFRESH</span></button>
+      </div>
+      <div class="lb-tabs" role="tablist">
+        <button id="tab-lb-world" class="tab active" type="button" role="tab"><span data-i18n="leaderboard.world">WORLD TOP 20</span></button>
+        <button id="tab-lb-local" class="tab" type="button" role="tab"><span data-i18n="leaderboard.local">LOCAL HISTORY</span></button>
+      </div>
+      <div id="lb-world-pane" class="lb-pane">
+        <div id="lb-status" class="lb-status"></div>
+        <div id="lb-your" class="lb-your hidden"></div>
+        <div class="lb-table-wrap">
+          <div class="lb-head">
+            <span data-i18n="leaderboard.rank">RANK</span>
+            <span data-i18n="leaderboard.player">PLAYER</span>
+            <span data-i18n="leaderboard.score">SCORE</span>
+          </div>
+          <div id="lb-list" class="lb-list"></div>
+        </div>
+        <div id="lb-guest" class="lb-guest hidden">
+          <div class="lb-guest-title" data-i18n="leaderboard.guestTitle">You are playing as a guest</div>
+          <div class="lb-guest-text" data-i18n="leaderboard.guestText"></div>
+          <button id="btn-lb-login" class="btn btn-primary" type="button"><span data-i18n="leaderboard.login">SIGN IN WITH YANDEX ID</span></button>
+        </div>
+      </div>
+      <div id="lb-local-pane" class="lb-pane hidden">
+        <div class="lb-local-note" data-i18n="leaderboard.localNote"></div>
+        <div id="lb-local-stats" class="lb-local-stats"></div>
+        <div class="lb-local-title" data-i18n="leaderboard.localHistory">Recent results</div>
+        <div id="lb-local-history" class="lb-local-history"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="screen-settings" class="screen screen-panel hidden">
+    <div class="panel glass">
+      <div class="panel-head">
+        <button class="btn btn-icon btn-back" type="button" data-back aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15.5 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 class="panel-title" data-i18n="settings.title">SETTINGS</h2>
+        <span class="head-spacer"></span>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="settings.sound">Sound effects</span>
+          <button id="set-sound" class="toggle" type="button" role="switch" aria-checked="true"><span class="toggle-knob"></span><span class="toggle-text">ON</span></button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="settings.music">Music</span>
+          <button id="set-music" class="toggle" type="button" role="switch" aria-checked="true"><span class="toggle-knob"></span><span class="toggle-text">ON</span></button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="settings.volume">Sound effects volume</span>
+          <input id="set-volume" class="range" type="range" min="0" max="100" step="5" value="70" data-i18n-aria="settings.volume" aria-label="Sound effects volume">
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="settings.musicVolume">Music volume</span>
+          <input id="set-music-volume" class="range" type="range" min="0" max="100" step="5" value="55" data-i18n-aria="settings.musicVolume" aria-label="Music volume">
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="settings.quality">Graphics quality</span>
+          <select id="set-quality" class="select" aria-label="Graphics quality"></select>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="settings.language">Language</span>
+          <select id="set-lang" class="select" aria-label="Language"></select>
+        </div>
+      </div>
+      <div class="settings-note" data-i18n="settings.qualityNote"></div>
+      <div class="settings-actions">
+        <button id="btn-reset" class="btn btn-danger" type="button"><span data-i18n="settings.reset">Reset progress</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COSMETICS ================= -->
+  <section id="screen-cosmetics" class="screen screen-panel hidden">
+    <div class="panel glass wide-panel">
+      <div class="panel-head">
+        <button class="btn btn-icon btn-back" type="button" data-back aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15.5 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 class="panel-title" data-i18n="cosmetics.title">COSMETICS</h2>
+        <span id="cos-tokens" class="tokens-chip"></span>
+      </div>
+      <div id="cos-list" class="cos-list"></div>
+      <div class="cos-footer">
+        <div class="cos-note" data-i18n="cosmetics.howToGet"></div>
+        <button id="btn-cos-reward" class="btn btn-reward" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>
+          <span data-i18n="cosmetics.rewardAd">Watch ad and get 1 cosmetic token</span>
+        </button>
+        <div class="reward-note" data-i18n="cosmetics.rewardNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW TO PLAY ================= -->
+  <section id="screen-howto" class="screen screen-panel hidden">
+    <div class="panel glass wide-panel">
+      <div class="panel-head">
+        <button class="btn btn-icon btn-back" type="button" data-back aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15.5 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 class="panel-title" data-i18n="howto.title">HOW TO PLAY</h2>
+        <span class="head-spacer"></span>
+      </div>
+      <div class="howto-body">
+        <p class="howto-goal" data-i18n="howto.goal"></p>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <h3 data-i18n="howto.controlsTitle">CONTROLS</h3>
+            <h4 data-i18n="howto.desktopTitle">Keyboard and mouse</h4>
+            <ul>
+              <li data-i18n="howto.desktop1"></li>
+              <li data-i18n="howto.desktop2"></li>
+              <li data-i18n="howto.desktop3"></li>
+            </ul>
+            <h4 data-i18n="howto.mobileTitle">Touch</h4>
+            <ul>
+              <li data-i18n="howto.mobile1"></li>
+              <li data-i18n="howto.mobile2"></li>
+            </ul>
+          </div>
+          <div class="howto-card">
+            <h3 data-i18n="howto.hazardsTitle">OBSTACLES</h3>
+            <ul class="hazard-list">
+              <li><i class="hz hz-laser"></i><span data-i18n="howto.laser"></span></li>
+              <li><i class="hz hz-mine"></i><span data-i18n="howto.mine"></span></li>
+              <li><i class="hz hz-blade"></i><span data-i18n="howto.blade"></span></li>
+              <li><i class="hz hz-barrier"></i><span data-i18n="howto.barrier"></span></li>
+              <li><i class="hz hz-field"></i><span data-i18n="howto.field"></span></li>
+            </ul>
+          </div>
+          <div class="howto-card">
+            <h3 data-i18n="howto.scoringTitle">SCORING</h3>
+            <ul>
+              <li data-i18n="howto.scoring1"></li>
+              <li data-i18n="howto.scoring2"></li>
+              <li data-i18n="howto.scoring3"></li>
+            </ul>
+          </div>
+          <div class="howto-card">
+            <h3 data-i18n="howto.leaderboardTitle">WORLD LEADERBOARD</h3>
+            <p data-i18n="howto.leaderboard"></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <button class="btn btn-primary" type="button" data-back><span data-i18n="howto.back">GOT IT</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACY ================= -->
+  <section id="screen-privacy" class="screen screen-panel hidden">
+    <div class="panel glass">
+      <div class="panel-head">
+        <button class="btn btn-icon btn-back" type="button" data-back aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15.5 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 class="panel-title" data-i18n="privacy.title">PRIVACY AND DATA</h2>
+        <span class="head-spacer"></span>
+      </div>
+      <div class="privacy-body">
+        <p data-i18n="privacy.p1"></p>
+        <p data-i18n="privacy.p2"></p>
+        <p data-i18n="privacy.p3"></p>
+        <p data-i18n="privacy.p4"></p>
+        <p data-i18n="privacy.p5"></p>
+        <p data-i18n="privacy.p6"></p>
+      </div>
+      <div class="panel-foot">
+        <button class="btn btn-primary" type="button" data-back><span data-i18n="privacy.back">BACK</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAUSE OVERLAY ================= -->
+  <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="panel glass pause-panel">
+      <h2 class="panel-title" data-i18n="pause.title">PAUSED</h2>
+      <div class="pause-actions">
+        <button id="btn-resume" class="btn btn-primary" type="button"><span data-i18n="pause.resume">RESUME</span></button>
+        <button id="btn-pause-restart" class="btn" type="button"><span data-i18n="pause.restart">RESTART</span></button>
+        <button id="btn-pause-settings" class="btn" type="button"><span data-i18n="pause.settings">SETTINGS</span></button>
+        <button id="btn-pause-menu" class="btn btn-ghost" type="button"><span data-i18n="pause.menu">MENU</span></button>
+      </div>
+      <div class="pause-tip" data-i18n="pause.tip">Press Esc or P to resume</div>
+    </div>
+  </div>
+
+  <!-- ================= GAME OVER OVERLAY ================= -->
+  <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="panel glass gameover-panel">
+      <div id="go-record" class="record-badge hidden" data-i18n="gameover.newRecord">NEW RECORD!</div>
+      <h2 class="panel-title" data-i18n="gameover.title">GAME OVER</h2>
+      <div class="go-score-block">
+        <div class="go-score-label" data-i18n="gameover.score">SCORE</div>
+        <div id="go-score" class="go-score">0</div>
+        <div id="go-compare" class="go-compare"></div>
+        <div class="go-progress"><div id="go-progress-fill" class="go-progress-fill"></div></div>
+      </div>
+      <div class="go-grid">
+        <div class="go-stat"><span data-i18n="gameover.time">TIME</span><strong id="go-time">0.0s</strong></div>
+        <div class="go-stat"><span data-i18n="gameover.orbs">ORBS</span><strong id="go-orbs">0</strong></div>
+        <div class="go-stat"><span data-i18n="gameover.dodged">OBSTACLES PASSED</span><strong id="go-dodged">0</strong></div>
+        <div class="go-stat"><span data-i18n="gameover.maxCombo">MAX COMBO</span><strong id="go-combo">0</strong></div>
+      </div>
+      <div class="go-rank-row">
+        <div class="go-rank"><span data-i18n="gameover.rank">WORLD RANK</span><strong id="go-rank">—</strong></div>
+        <div class="go-best"><span data-i18n="gameover.best">BEST</span><strong id="go-best">0</strong></div>
+      </div>
+      <div id="go-world-note" class="go-world-note"></div>
+      <div class="go-actions">
+        <button id="btn-retry" class="btn btn-primary" type="button"><span data-i18n="gameover.retry">RETRY</span></button>
+        <div class="go-actions-row">
+          <button id="btn-go-leaderboard" class="btn" type="button"><span data-i18n="gameover.leaderboard">LEADERBOARD</span></button>
+          <button id="btn-go-menu" class="btn" type="button"><span data-i18n="gameover.menu">MENU</span></button>
+        </div>
+      </div>
+      <div class="reward-box">
+        <button id="btn-go-reward" class="btn btn-reward" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>
+          <span data-i18n="gameover.rewardAd">Watch ad and get 1 cosmetic token</span>
+        </button>
+        <div class="reward-note" data-i18n="gameover.rewardNote"></div>
+        <div id="go-tokens" class="reward-tokens"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TUTORIAL OVERLAY ================= -->
+  <div id="overlay-tutorial" class="overlay overlay-tutorial hidden" role="dialog" aria-modal="true">
+    <div class="tutorial-card glass">
+      <div class="tutorial-head">
+        <span id="tut-step-label" class="tutorial-step"></span>
+        <span id="tut-title" class="tutorial-title"></span>
+      </div>
+      <p id="tut-text" class="tutorial-text"></p>
+      <div id="tut-progress" class="tutorial-progress"></div>
+      <div class="tutorial-actions">
+        <button id="btn-tut-skip" class="btn btn-ghost btn-small" type="button"><span data-i18n="tutorial.skip">SKIP</span></button>
+        <button id="btn-tut-next" class="btn btn-primary hidden" type="button"><span id="tut-next-label"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONFIRM DIALOG ================= -->
+  <div id="overlay-confirm" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="panel glass confirm-panel">
+      <h3 class="panel-title" data-i18n="confirm.title">CONFIRM</h3>
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="confirm-actions">
+        <button id="btn-confirm-cancel" class="btn" type="button"><span data-i18n="confirm.cancel">CANCEL</span></button>
+        <button id="btn-confirm-ok" class="btn btn-danger" type="button"><span data-i18n="confirm.ok">YES</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

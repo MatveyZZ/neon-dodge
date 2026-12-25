@@ -1,0 +1,166 @@
+{
+  "at": "2026-12-24T19:58:34.515Z",
+  "version": "1.0.0",
+  "zip": "neon-dodge-1.0.0.zip",
+  "zipBytes": 87474,
+  "uncompressedBytes": 286177,
+  "files": [
+    "index.html",
+    "css/main.css",
+    "css/screens.css",
+    "icon.svg",
+    "js/audio/music.js",
+    "js/core/difficulty.js",
+    "js/core/game.js",
+    "js/core/loop.js",
+    "js/core/renderer.js",
+    "js/core/state.js",
+    "js/data/config.js",
+    "js/data/localization.js",
+    "js/data/save-schema.js",
+    "js/data/storage.js",
+    "js/entities/collectibles.js",
+    "js/entities/obstacles.js",
+    "js/entities/particles.js",
+    "js/entities/player.js",
+    "js/main.js",
+    "js/platform/yandex-ads.js",
+    "js/platform/yandex-banner.js",
+    "js/platform/yandex-events.js",
+    "js/platform/yandex-leaderboard.js",
+    "js/platform/yandex-localization.js",
+    "js/platform/yandex-player.js",
+    "js/platform/yandex-sdk.js",
+    "js/systems/audio.js",
+    "js/systems/collision.js",
+    "js/systems/effects.js",
+    "js/systems/input.js",
+    "js/systems/scoring.js",
+    "js/systems/spawning.js",
+    "js/ui/confirm.js",
+    "js/ui/cosmetics.js",
+    "js/ui/dom.js",
+    "js/ui/gameover.js",
+    "js/ui/hud.js",
+    "js/ui/leaderboard.js",
+    "js/ui/menu.js",
+    "js/ui/screens.js",
+    "js/ui/settings.js",
+    "js/ui/toast.js",
+    "js/ui/tutorial.js",
+    "manifest.json"
+  ],
+  "sha256": "bd1d88d83e51ff17fda4c17bf0442bc3ea275cf6a5d9c2e259bed2eb27d5bac2",
+  "indexHtmlEntries": 1,
+  "independentAudit": {
+    "exitCode": 0,
+    "indexHtmlEntries": 1
+  },
+  "checks": [
+    {
+      "name": "index.html is packed at the archive root",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no wrapping folder in archive paths",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "all archive paths are ASCII without spaces",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no bitmap/audio/font assets are packed",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "uncompressed size is under 100 MB",
+      "ok": true,
+      "details": "279.5 KB"
+    },
+    {
+      "name": "no dev/test/doc files are packed",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no directory entries are written",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "no duplicate entry names (case-insensitive)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "exactly one index.html entry in the whole archive",
+      "ok": true,
+      "details": "1: index.html"
+    },
+    {
+      "name": "that index.html is exactly at the archive root",
+      "ok": true,
+      "details": "index.html"
+    },
+    {
+      "name": "no other HTML files are packed",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "all local resources referenced by index.html are packed",
+      "ok": true,
+      "details": "5 refs"
+    },
+    {
+      "name": "ZIP written",
+      "ok": true,
+      "details": "dist\\neon-dodge-1.0.0.zip — 85.4 KB, sha256 bd1d88d83e51ff17…"
+    },
+    {
+      "name": "ZIP re-reads with matching entry count",
+      "ok": true,
+      "details": "44 entries"
+    },
+    {
+      "name": "ZIP contents are byte-identical to the sources",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "ZIP has index.html in the root (first entry)",
+      "ok": true,
+      "details": "index.html"
+    },
+    {
+      "name": "unpacked build has the same file count",
+      "ok": true,
+      "details": "44 files in dist-unpacked/"
+    },
+    {
+      "name": "unpacked build starts with index.html",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "independent audit (tools/audit_zip.js) passed",
+      "ok": true,
+      "details": "index.html entries: 1"
+    },
+    {
+      "name": "independent audit confirms exactly one index.html",
+      "ok": true,
+      "details": "index.html entries: 1"
+    },
+    {
+      "name": "libarchive (tar -tf) lists exactly one root index.html",
+      "ok": true,
+      "details": "44 entries, index.html: 1"
+    }
+  ]
+}
